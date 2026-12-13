@@ -2,13 +2,6 @@
 
 A Microsoft Word add-in (task pane) that fills gaps in Word's math-equation tooling. It runs entirely client-side with no backend.
 
-## Status
-
-| Feature | Status |
-|---|---|
-| **Equation Search**: search inside equations, jump to a match | Done |
-| **Bulk LaTeX Import**: paste LaTeX, get real Word equations | Next phase (not started) |
-
 ## Equation Search
 
 Word's Ctrl+F skips the contents of equations. This add-in scans the document and lists every equation in a side panel.
