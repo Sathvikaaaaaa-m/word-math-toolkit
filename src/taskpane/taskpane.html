@@ -1,0 +1,51 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+<!-- This file shows how to design a first-run page that provides a welcome screen to the user about the features of the add-in. -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Math Toolkit</title>
+
+    <!-- Office JavaScript API -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <!-- For more information on Fluent UI, visit https://developer.microsoft.com/fluentui#/. -->
+    <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css"/>
+
+    <!-- Template styles -->
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+    <style>
+        .search-main { display: flex; flex-direction: column; padding: 12px; box-sizing: border-box; width: 100%; }
+        .search-box { width: 100%; box-sizing: border-box; padding: 8px; font-size: 14px; margin: 8px 0; }
+        .search-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .status { font-size: 12px; color: #605e5c; }
+        .refresh { font-size: 12px; padding: 2px 10px; cursor: pointer; }
+        .results { list-style: none; margin: 0; padding: 0; }
+        .results li { padding: 8px; margin-bottom: 4px; border: 1px solid #c8c6c4; border-radius: 3px; cursor: pointer; font-family: Consolas, monospace; font-size: 13px; word-break: break-all; }
+        .results li:hover, .results li:focus { background: #f3f2f1; outline: 2px solid #0078d4; }
+        .results .para { display: block; font-family: "Segoe UI", sans-serif; font-size: 11px; color: #605e5c; }
+        .hint { font-size: 11px; color: #605e5c; margin-top: 12px; }
+    </style>
+</head>
+
+<body class="ms-font-m ms-welcome ms-Fabric">
+    <section id="sideload-msg" class="ms-welcome__main">
+        <h2 class="ms-font-xl">Please <a target="_blank" href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">sideload</a> your add-in to see app body.</h2>
+    </section>
+    <main id="app-body" class="search-main" style="display: none;">
+        <h2 class="ms-font-xl">Equation Search</h2>
+        <input id="search-box" type="text" class="search-box" placeholder="Search equations, e.g. x^2 or \pi" autocomplete="off" spellcheck="false" />
+        <div class="search-bar">
+            <span id="status" class="status">Scanning document...</span>
+            <button id="refresh" type="button" class="refresh">Refresh</button>
+        </div>
+        <ul id="results" class="results"></ul>
+        <p class="hint">Click a result to jump to it. Search matches the equation's text only: x^2 is stored as "x2", and symbols like the integral or square-root sign are not searchable. Click Refresh after editing the document.</p>
+    </main>
+</body>
+
+</html>
